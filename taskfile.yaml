@@ -4,8 +4,11 @@ tasks:
     cmds:
       - pnpm install --frozen-lockfile
   lint:
+    deps:
+      - build
     cmds:
       - pnpm tsc --noEmit
+      - pnpm publint --strict
   test:
     cmds:
       - pnpm vitest run {{ .APP_TEST_FLAGS }}
@@ -13,5 +16,7 @@ tasks:
     cmds:
       - pnpm tsdown
   publish:
+    deps:
+      - lint
     cmds:
       - pnpm publish --access public --no-git-checks
