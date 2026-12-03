@@ -3,10 +3,14 @@ tasks:
   deps:
     cmds:
       - pnpm install --frozen-lockfile
+  format:
+    cmds:
+      - pnpm prettier --write .
   lint:
     deps:
       - build
     cmds:
+      - pnpm prettier --check .
       - pnpm tsc --noEmit
       - pnpm publint --strict
   test:
