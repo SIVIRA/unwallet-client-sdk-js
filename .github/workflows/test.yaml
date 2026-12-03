@@ -19,10 +19,12 @@ jobs:
         uses: pnpm/action-setup@v6
         with:
           cache: true
+      - name: Set up Task
+        uses: go-task/setup-task@v2
       - name: Install dependencies
-        run: make deps
+        run: task deps
       - name: Test
-        run: make test
+        run: task test
         env:
           APP_TEST_FLAGS: --coverage
       - name: Upload coverage report to Codecov

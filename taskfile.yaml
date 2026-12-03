@@ -1,0 +1,17 @@
+version: "3"
+tasks:
+  deps:
+    cmds:
+      - pnpm install --frozen-lockfile
+  lint:
+    cmds:
+      - pnpm publint --strict
+  test:
+    cmds:
+      - pnpm vitest run {{ .APP_TEST_FLAGS }}
+  build:
+    cmds:
+      - pnpm tsdown
+  publish:
+    cmds:
+      - pnpm publish --access public --no-git-checks
