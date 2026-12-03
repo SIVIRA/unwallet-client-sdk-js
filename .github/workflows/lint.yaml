@@ -23,5 +23,5 @@ jobs:
         uses: go-task/setup-task@v2
       - name: Install dependencies
         run: task deps
-      - name: Build
-        run: task build
+      - name: Lint
+        run: task lint
