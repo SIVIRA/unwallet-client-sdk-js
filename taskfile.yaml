@@ -3,6 +3,9 @@ tasks:
   deps:
     cmds:
       - pnpm install --frozen-lockfile
+  lint:
+    cmds:
+      - pnpm tsc --noEmit
   test:
     cmds:
       - pnpm vitest run {{ .APP_TEST_FLAGS }}
