@@ -85,7 +85,7 @@ async function initXConnection(config?: {
 
 beforeAll(() =>
   xAPIMock.server.listen({
-    onUnhandledRequest: "error", // prevent unhandled requests from passing through to the real server
+    onUnhandledFrame: "error", // prevent unhandled requests from passing through to the real server
   }),
 );
 afterEach(() => {
