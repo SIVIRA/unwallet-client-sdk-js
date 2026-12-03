@@ -36,6 +36,7 @@
     "@tsconfig/strictest": "2.0.x",
     "@vitest/coverage-v8": "5.1.x",
     "msw": "3.0.x",
+    "prettier": "3.10.x",
     "publint": "0.3.x",
     "tsdown": "0.23.x",
     "typescript": "6.0.x",
