@@ -302,27 +302,6 @@ describe("XConnection", () => {
       );
     });
 
-    it("rejects on an invalid response: invalid signature: odd length", async () => {
-      const xConn = await initXConnection();
-      const waitXResp = new Promise<XResponse>((resolve, reject) => {
-        xConn.setResponseHandler({ resolve, reject });
-      });
-
-      xAPIMock.sendToClient(
-        JSON.stringify({
-          type: "signature",
-          value: "0x123",
-        }),
-      );
-
-      await expect(waitXResp).rejects.toThrow(
-        new UWError(
-          "INVALID_RESPONSE",
-          "invalid payload: ✖ Invalid hex\n  → at value",
-        ),
-      );
-    });
-
     it("rejects on an invalid response: invalid signature: empty", async () => {
       const xConn = await initXConnection();
       const waitXResp = new Promise<XResponse>((resolve, reject) => {
@@ -333,13 +312,34 @@ describe("XConnection", () => {
         JSON.stringify({
           type: "signature",
           value: "0x",
-        }),
+        } satisfies XResponse),
       );
 
       await expect(waitXResp).rejects.toThrow(
         new UWError(
           "INVALID_RESPONSE",
           "invalid payload: ✖ Empty hex\n  → at value",
+        ),
+      );
+    });
+
+    it("rejects on an invalid response: invalid signature: odd length", async () => {
+      const xConn = await initXConnection();
+      const waitXResp = new Promise<XResponse>((resolve, reject) => {
+        xConn.setResponseHandler({ resolve, reject });
+      });
+
+      xAPIMock.sendToClient(
+        JSON.stringify({
+          type: "signature",
+          value: "0x123",
+        } satisfies XResponse),
+      );
+
+      await expect(waitXResp).rejects.toThrow(
+        new UWError(
+          "INVALID_RESPONSE",
+          "invalid payload: ✖ Invalid hex\n  → at value",
         ),
       );
     });
