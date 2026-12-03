@@ -35,9 +35,14 @@ export const xResponseSchema = z
     }),
     z.object({
       type: z.literal("signature"),
-      value: z.string().refine(isHex, {
-        error: "Invalid hex",
-      }),
+      value: z
+        .string()
+        .refine((val) => val !== "0x", {
+          error: "Empty hex",
+        })
+        .refine((val) => isHex(val, { even: true }), {
+          error: "Invalid hex",
+        }),
     }),
     z.object({
       type: z.literal("transactionID"),
