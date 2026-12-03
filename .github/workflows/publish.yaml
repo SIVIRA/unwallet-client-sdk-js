@@ -20,9 +20,11 @@ jobs:
         uses: pnpm/action-setup@v6
         with:
           cache: true
+      - name: Set up Task
+        uses: go-task/setup-task@v2
       - name: Install dependencies
-        run: make deps
+        run: task deps
       - name: Build
-        run: make build
+        run: task build
       - name: Publish
-        run: make publish
+        run: task publish
