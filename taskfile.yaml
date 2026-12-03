@@ -3,7 +3,7 @@ tasks:
   deps:
     cmds:
       - pnpm install --frozen-lockfile
-  format:
+  fmt:
     cmds:
       - pnpm prettier --write .
   lint:
