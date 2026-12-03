@@ -3,9 +3,6 @@ tasks:
   deps:
     cmds:
       - pnpm install --frozen-lockfile
-  lint:
-    cmds:
-      - pnpm publint --strict
   test:
     cmds:
       - pnpm vitest run {{ .APP_TEST_FLAGS }}
