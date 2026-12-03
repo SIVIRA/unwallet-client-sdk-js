@@ -28,20 +28,13 @@
     "type": "git",
     "url": "git+https://github.com/SIVIRA/unwallet-client-sdk-js.git"
   },
-  "scripts": {
-    "prepare": "husky"
-  },
   "dependencies": {
     "viem": "2.57.x",
     "zod": "4.6.x"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.x",
-    "@commitlint/config-conventional": "21.2.x",
     "@tsconfig/strictest": "2.0.x",
     "@vitest/coverage-v8": "5.0.x",
-    "czg": "1.14.x",
-    "husky": "9.1.x",
     "msw": "3.0.x",
     "publint": "0.3.x",
     "tsdown": "0.23.x",

@@ -5,10 +5,6 @@ setup: deps
 deps:
 	pnpm install --frozen-lockfile
 
-.PHONY: commit
-commit:
-	pnpm czg
-
 .PHONY: lint
 lint:
 	pnpm publint --strict
