@@ -1,7 +1,8 @@
 name: publish
 on:
   release:
-    types: [published]
+    types:
+      - published
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -14,7 +15,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: "24"
           registry-url: https://registry.npmjs.org
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
