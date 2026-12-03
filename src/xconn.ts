@@ -37,11 +37,11 @@ export const xResponseSchema = z
       type: z.literal("signature"),
       value: z
         .string()
-        .refine((val) => isHex(val, { even: true }), {
-          error: "Invalid hex",
-        })
         .refine((val) => val !== "0x", {
           error: "Empty hex",
+        })
+        .refine((val) => isHex(val, { even: true }), {
+          error: "Invalid hex",
         }),
     }),
     z.object({
