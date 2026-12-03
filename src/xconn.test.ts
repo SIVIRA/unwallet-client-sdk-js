@@ -302,7 +302,7 @@ describe("XConnection", () => {
       );
     });
 
-    it("rejects on an invalid response: invalid signature: empty", async () => {
+    it("rejects on an invalid response: invalid payload: empty hex", async () => {
       const xConn = await initXConnection();
       const waitXResp = new Promise<XResponse>((resolve, reject) => {
         xConn.setResponseHandler({ resolve, reject });
@@ -323,7 +323,7 @@ describe("XConnection", () => {
       );
     });
 
-    it("rejects on an invalid response: invalid signature: odd length", async () => {
+    it("rejects on an invalid response: invalid payload: invalid hex", async () => {
       const xConn = await initXConnection();
       const waitXResp = new Promise<XResponse>((resolve, reject) => {
         xConn.setResponseHandler({ resolve, reject });
